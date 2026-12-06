@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment & Local DB
+.env
+backend/.env
+frontend/.env
+.pgdata/
+backend/encrypted_vault/
+encrypted_vault/
+*.log
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/

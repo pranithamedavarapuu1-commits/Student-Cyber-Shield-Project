@@ -1,0 +1,247 @@
+{
+  "generated_at": "2026-12-05T07:44:23.661056+00:00",
+  "note": "Metrics are computed on a stratified 75/25 holdout split of the curated Student Cyber Shield training dataset. They reflect benchmark performance on the labelled sample corpus, not real-world population accuracy.",
+  "job_scam_detector": {
+    "dataset_file": "ml-datasets/job_scam_dataset.csv",
+    "total_samples": 85,
+    "train_samples": 63,
+    "test_samples": 22,
+    "class_distribution": {
+      "legitimate": 30,
+      "fake_job": 30,
+      "suspicious_internship": 25
+    },
+    "selected_model": "TF-IDF + LogisticRegression",
+    "candidate_evaluations": {
+      "TF-IDF + LogisticRegression": {
+        "accuracy": 0.7727,
+        "macro_precision": 0.8485,
+        "macro_recall": 0.7917,
+        "macro_f1": 0.7504,
+        "labels": [
+          "fake_job",
+          "legitimate",
+          "suspicious_internship"
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "fake_job": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1-score": 0.5454545454545454,
+            "support": 8.0
+          },
+          "legitimate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "suspicious_internship": {
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "f1-score": 0.7058823529411765,
+            "support": 6.0
+          },
+          "accuracy": 0.7727272727272727,
+          "macro avg": {
+            "precision": 0.8484848484848485,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.750445632798574,
+            "support": 22.0
+          },
+          "weighted avg": {
+            "precision": 0.8760330578512397,
+            "recall": 0.7727272727272727,
+            "f1-score": 0.7544968400583373,
+            "support": 22.0
+          }
+        }
+      },
+      "TF-IDF + RandomForest": {
+        "accuracy": 0.7273,
+        "macro_precision": 0.8333,
+        "macro_recall": 0.75,
+        "macro_f1": 0.6889,
+        "labels": [
+          "fake_job",
+          "legitimate",
+          "suspicious_internship"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            6
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "fake_job": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 8.0
+          },
+          "legitimate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "suspicious_internship": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 6.0
+          },
+          "accuracy": 0.7272727272727273,
+          "macro avg": {
+            "precision": 0.8333333333333334,
+            "recall": 0.75,
+            "f1-score": 0.6888888888888888,
+            "support": 22.0
+          },
+          "weighted avg": {
+            "precision": 0.8636363636363636,
+            "recall": 0.7272727272727273,
+            "f1-score": 0.6909090909090909,
+            "support": 22.0
+          }
+        }
+      }
+    }
+  },
+  "upi_scam_detector": {
+    "dataset_file": "ml-datasets/upi_scam_dataset.csv",
+    "total_samples": 65,
+    "train_samples": 48,
+    "test_samples": 17,
+    "class_distribution": {
+      "scam": 35,
+      "legitimate": 30
+    },
+    "selected_model": "TF-IDF + LogisticRegression",
+    "candidate_evaluations": {
+      "TF-IDF + LogisticRegression": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "labels": [
+          "legitimate",
+          "scam"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "classification_report": {
+          "legitimate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "scam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 17.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 17.0
+          }
+        }
+      },
+      "TF-IDF + RandomForest": {
+        "accuracy": 0.9412,
+        "macro_precision": 0.95,
+        "macro_recall": 0.9375,
+        "macro_f1": 0.9404,
+        "labels": [
+          "legitimate",
+          "scam"
+        ],
+        "confusion_matrix": [
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "classification_report": {
+          "legitimate": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "scam": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+          },
+          "accuracy": 0.9411764705882353,
+          "macro avg": {
+            "precision": 0.95,
+            "recall": 0.9375,
+            "f1-score": 0.9403508771929825,
+            "support": 17.0
+          },
+          "weighted avg": {
+            "precision": 0.9470588235294118,
+            "recall": 0.9411764705882353,
+            "f1-score": 0.9407636738906088,
+            "support": 17.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scs-postgres
+    environment:
+      POSTGRES_USER: scs_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scs_dev_password_change_me}
+      POSTGRES_DB: student_cyber_shield
+    ports:
+      - "5432:5432"
+    volumes:
+      - scs_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scs_admin -d student_cyber_shield"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: scs-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://scs_admin:${POSTGRES_PASSWORD:-scs_dev_password_change_me}@postgres:5432/student_cyber_shield
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: scs-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  scs_pgdata:
