@@ -2,6 +2,27 @@
 
 > **"Your Digital Guardian Against Job Scams and Payment Fraud."**
 
+- **GitHub Repository:** https://github.com/pranithamedavarapuu1-commits/Student-Cyber-Shield-Project
+- **Live Public Website (Production URL):** *Pending cloud link — deploy from this GitHub repo using the 3 steps below (Supabase + Render + Vercel) and replace this line with your `https://<your-app>.vercel.app` link.*
+
+---
+
+## Go Live in 3 Steps (Permanent 24/7 Link for Investors & Team)
+
+`http://127.0.0.1:5173` only works on one PC while it is powered on. To open **Student Cyber Shield** anytime from anywhere (phone, partner laptop, investor browser):
+
+1. **Database (Supabase PostgreSQL — Free Tier):**
+   - Create a project at https://supabase.com → copy the **Connection String (URI)** (`postgresql+psycopg://postgres.<ref>:<PASSWORD>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require`).
+2. **Backend API (Render — Free Tier via `render.yaml`):**
+   - Sign in with GitHub at https://dashboard.render.com → **New + → Blueprint** → select `pranithamedavarapuu1-commits/Student-Cyber-Shield-Project`.
+   - Paste `DATABASE_URL` (from Step 1) and `BOOTSTRAP_ADMIN_EMAIL` / `BOOTSTRAP_ADMIN_PASSWORD`. Copy your generated `https://<your-api>.onrender.com` URL.
+3. **Frontend Website (Vercel — Free Tier via `frontend/vercel.json`):**
+   - Sign in with GitHub at https://vercel.com/new → import `pranithamedavarapuu1-commits/Student-Cyber-Shield-Project`.
+   - Set **Root Directory** to `frontend`, Framework to `Vite`, and add Env Var `VITE_API_BASE_URL` = `https://<your-api>.onrender.com/api`.
+   - Deploy to get your permanent public link `https://<your-app>.vercel.app`, then set `CORS_ORIGINS` = `https://<your-app>.vercel.app` in Render.
+
+---
+
 Student Cyber Shield is a full-stack AI-powered cybersecurity SaaS platform built to protect college students, fresh graduates, and job seekers from fake job advertisements, fraudulent internships, suspicious QR codes, phishing URLs, and UPI payment scams.
 
 ---
