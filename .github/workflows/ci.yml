@@ -25,7 +25,7 @@ jobs:
           python -m app.ml.train_models
       - name: Run pytest security suite
         run: |
-          pytest -v
+           python -m pytest -v
 
   frontend-build-and-test:
     runs-on: ubuntu-latest
